@@ -1,3 +1,5 @@
+from importlib.metadata import version
+
 from alert_triage.runbooks import fetch_runbook, runbook_url
 
 
@@ -15,6 +17,10 @@ class _FakeSession:
     def get(self, url, timeout):
         self.calls.append((url, timeout))
         return _FakeResponse()
+
+
+def test_requests_dependency_is_patched():
+    assert tuple(map(int, version("requests").split(".")[:2])) >= (2, 32)
 
 
 def test_runbook_url():
